@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Legacy of the GOAT — a cinematic Cristiano Ronaldo landing page." />
+  <title>Cristiano Ronaldo — The Legacy of the GOAT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Anton', 'Bebas Neue', 'sans-serif'],
+            body: ['Inter', 'Space Grotesk', 'sans-serif']
+          },
+          colors: {
+            crimson: '#C8102E',
+            deepred: '#8B0000',
+            offwhite: '#F5F5F5',
+            charcoal: '#1B1B1B',
+            silver: '#C0C0C0',
+            gold: '#D4AF37'
+          },
+          boxShadow: {
+            glow: '0 0 40px rgba(200,16,46,0.35)',
+            gold: '0 0 40px rgba(212,175,55,0.25)'
+          },
+          animation: {
+            floaty: 'floaty 7s ease-in-out infinite',
+            pulseSlow: 'pulseSlow 4s ease-in-out infinite',
+            drift: 'drift 20s linear infinite'
+          },
+          keyframes: {
+            floaty: {
+              '0%,100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-14px)' }
+            },
+            pulseSlow: {
+              '0%,100%': { opacity: 0.7 },
+              '50%': { opacity: 1 }
+            },
+            drift: {
+              '0%': { transform: 'translateX(-10%) translateY(0)' },
+              '100%': { transform: 'translateX(10%) translateY(-8px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top, rgba(200,16,46,0.16), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, #f6f6f6 100%);
+      color: #1b1b1b;
+      overflow-x: hidden;
+      font-family: Inter, Space Grotesk, sans-serif;
+    }
+
+    .noise::before{
+      content:"";
+      position:absolute; inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03), rgba(255,255,255,.03)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+      opacity:.28;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.66);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(200,16,46,0.16);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .glass-dark {
+      background: rgba(24, 12, 14, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%);
+      transform: translateX(-120%) rotate(15deg);
+      transition: transform 0.8s ease;
+    }
+    .shine:hover::after { transform: translateX(120%) rotate(15deg); }
+
+    .magnetic { transition: transform .2s ease, box-shadow .2s ease; }
+    .magnetic:hover { box-shadow: 0 20px 50px rgba(200,16,46,.22); }
+
+    .cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 18px; height: 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,.9);
+      background: rgba(200,16,46,.95);
+      box-shadow: 0 0 20px rgba(200,16,46,.65), 0 0 45px rgba(255,255,255,.18);
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      z-index: 1000;
+      mix-blend-mode: screen;
+    }
+    .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 46px; height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.55);
+      box-shadow: 0 0 24px rgba(200,16,46,.2);
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      z-index: 999;
+      transition: width .2s ease, height .2s ease, border-color .2s ease;
+      backdrop-filter: blur(2px);
+    }
+    .hovering .cursor-ring { width: 68px; height: 68px; border-color: rgba(200,16,46,.8); }
+
+    .hero-bg {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255,255,255,.22), transparent 26%),
+        radial-gradient(circle at 50% 65%, rgba(200,16,46,.36), transparent 34%),
+        linear-gradient(180deg, rgba(139,0,0,.92) 0%, rgba(80,0,0,.95) 55%, rgba(17,17,17,1) 100%);
+    }
+    .hero-image {
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.55)),
+        radial-gradient(circle at 50% 32%, rgba(255,255,255,.18), transparent 18%),
+        url('https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .section-title {
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .scrollbar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #fff, #C8102E, #D4AF37);
+      z-index: 1001;
+      box-shadow: 0 0 18px rgba(200,16,46,.7);
+    }
+
+    .trophy {
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(245,245,245,.75));
+      border: 1px solid rgba(200,16,46,.12);
+    }
+
+    .clip-reveal {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    @media (max-width: 768px) {
+      .cursor, .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body class="selection:bg-crimson/20 selection:text-crimson">
+  <div class="scrollbar" id="scrollbar"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor" id="cursor"></div>
+
+  <div id="loader" class="fixed inset-0 z-[2000] bg-white flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 opacity-30 noise"></div>
+    <div class="relative text-center px-6">
+      <div class="mx-auto w-28 h-28 rounded-full border border-crimson/20 flex items-center justify-center mb-8 shadow-glow">
+        <div class="text-5xl font-display text-crimson tracking-[0.2em]">CR7</div>
+      </div>
+      <div class="text-sm uppercase tracking-[0.5em] text-charcoal/60 mb-5">Loading Legacy</div>
+      <div class="w-72 max-w-[78vw] h-2 bg-black/5 rounded-full overflow-hidden mx-auto border border-crimson/10">
+        <div id="loaderBar" class="h-full w-0 bg-gradient-to-r from-deepred via-crimson to-gold rounded-full shadow-glow"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="relative">
+    <section class="hero-bg relative min-h-screen overflow-hidden noise">
+      <div class="absolute inset-0 opacity-40">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,.2),transparent_22%),radial-gradient(circle_at_30%_75%,rgba(200,16,46,.28),transparent_28%),radial-gradient(circle_at_70%_70%,rgba(255,255,255,.08),transparent_26%)]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(115deg,transparent_20%,rgba(255,255,255,.05)_50%,transparent_80%)] animate-drift"></div>
+      </div>
+
+      <header class="fixed top-4 left-0 right-0 z-50 px-4 md:px-8">
+        <nav class="max-w-7xl mx-auto glass rounded-2xl px-4 md:px-6 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-deepred text-white flex items-center justify-center font-bold shadow-glow">CR</div>
+            <div>
+              <div class="font-display text-xl leading-none text-charcoal tracking-[0.18em]">THE GOAT</div>
+              <div class="text-[10px] uppercase tracking-[0.35em] text-crimson/80">Cristiano Ronaldo</div>
+            </div>
+          </div>
+          <div class="hidden lg:flex items-center gap-2 text-sm font-medium text-charcoal/75">
+            <button class="nav-btn px-4 py-2 rounded-full hover:bg-crimson hover:text-white transition" onclick="scrollToId('home')">Home</button>
+            <button class="nav-btn px-4 py-2 rounded-full hover:bg-crimson hover:text-white transition" onclick="scrollToId('legacy')">Legacy</button>
+            <button class="nav-btn px-4 py-2 rounded-full hover:bg-crimson hover:text-white transition" onclick="scrollToId('career')">Career</button>
+            <button class="nav-btn px-4 py-2 rounded-full hover:bg-crimson hover:text-white transition" onclick="scrollToId('records')">Records</button>
+            <button class="nav-btn px-4 py-2 rounded-full hover:bg-crimson hover:text-white transition" onclick="scrollToId('trophies')">Achievements</button>
+            <button class="nav-btn px-4 py-2 rounded-full hover:bg-crimson hover:text-white transition" onclick="scrollToId('gallery')">Gallery</button>
+          </div>
+          <button class="lg:hidden px-4 py-2 rounded-full glass-dark text-white" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">Menu</button>
+        </nav>
+        <div id="mobileMenu" class="hidden mt-3 max-w-7xl mx-auto glass rounded-2xl p-3 lg:hidden">
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <button class="px-4 py-3 rounded-xl bg-white/70" onclick="scrollToId('home')">Home</button>
+            <button class="px-4 py-3 rounded-xl bg-white/70" onclick="scrollToId('legacy')">Legacy</button>
+            <button class="px-4 py-3 rounded-xl bg-white/70" onclick="scrollToId('career')">Career</button>
+            <button class="px-4 py-3 rounded-xl bg-white/70" onclick="scrollToId('records')">Records</button>
+            <button class="px-4 py-3 rounded-xl bg-white/70" onclick="scrollToId('trophies')">Achievements</button>
+            <button class="px-4 py-3 rounded-xl bg-white/70" onclick="scrollToId('gallery')">Gallery</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="home" class="relative z-10 min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-16 w-full grid lg:grid-cols-2 gap-10 items-center">
+          <div class="text-white">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark text-xs uppercase tracking-[0.35em] mb-6">
+              <span class="w-2 h-2 rounded-full bg-crimson shadow-glow"></span> The Legacy of the GOAT
+            </div>
+            <h1 class="font-display text-6xl md:text-8xl lg:text-[7.5rem] leading-[0.88] tracking-[0.04em] mb-6">
+              DISCIPLINE BUILT A LEGEND.
+            </h1>
+            <p class="max-w-xl text-white/85 text-base md:text-lg leading-8 mb-8">
+              Every goal. Every record. Every victory. One legacy.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button onclick="scrollToId('legacy')" class="magnetic shine px-6 py-4 rounded-full bg-crimson text-white font-semibold border border-white/20 shadow-glow transition-transform duration-300 hover:scale-[1.03]">
+                Explore Legacy
+              </button>
+              <button onclick="scrollToId('career')" class="magnetic shine px-6 py-4 rounded-full bg-white/10 text-white font-semibold border border-white/40 backdrop-blur-md transition-transform duration-300 hover:scale-[1.03]">
+                Watch Journey
+              </button>
+            </div>
+            <div class="mt-12 grid grid-cols-3 gap-4 max-w-xl">
+              <div class="glass-dark rounded-2xl p-4">
+                <div class="text-2xl font-display">5</div><div class="text-xs uppercase tracking-[0.3em] text-white/60 mt-1">Ballons d'Or</div>
+              </div>
+              <div class="glass-dark rounded-2xl p-4">
+                <div class="text-2xl font-display">900+</div><div class="text-xs uppercase tracking-[0.3em] text-white/60 mt-1">Goals</div>
+              </div>
+              <div class="glass-dark rounded-2xl p-4">
+                <div class="text-2xl font-display">1</div><div class="text-xs uppercase tracking-[0.3em] text-white/60 mt-1">Legacy</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative min-h-[520px] lg:min-h-[760px] flex items-center justify-center">
+            <div class="absolute inset-0 rounded-[2.5rem] hero-image opacity-95 shadow-2xl"></div>
+            <div class="absolute inset-0 rounded-[2.5rem] bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,.55)_100%)]"></div>
+            <div class="absolute -inset-4 rounded-[2.8rem] border border-white/15"></div>
+            <div class="absolute top-8 left-8 right-8 h-24 bg-white/10 blur-3xl rounded-full"></div>
+            <div class="absolute bottom-8 left-8 right-8 h-24 bg-crimson/25 blur-3xl rounded-full"></div>
+            <div class="absolute bottom-10 left-8 glass-dark rounded-2xl p-4 max-w-xs">
+              <div class="text-[10px] uppercase tracking-[0.35em] text-white/50 mb-2">Live aura</div>
+              <div class="text-white text-sm leading-6">Under stadium lights, the icon stands with the calm of a champion and the hunger of a machine.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="legacy" class="relative py-28 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(200,16,46,.1),transparent_30%),linear-gradient(180deg,#fff,#f7f7f7)]"></div>
+      <div class="max-w-7xl mx-auto px-5 md:px-8 relative">
+        <div class="mb-12">
+          <div class="section-title text-crimson text-xs font-semibold mb-3">Legacy</div>
+          <h2 class="font-display text-5xl md:text-7xl leading-[0.92] tracking-[0.05em] text-charcoal max-w-4xl">
+            THE NAME.<br />THE LEGACY.<br />THE GOAT.
+          </h2>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="glass rounded-3xl p-7">
+            <div class="text-crimson font-semibold tracking-[0.25em] uppercase text-xs mb-3">Discipline</div>
+            <p class="text-charcoal/80 leading-7">A career shaped by repetition, elite standards, and an obsession with improvement.</p>
+          </div>
+          <div class="glass rounded-3xl p-7">
+            <div class="text-crimson font-semibold tracking-[0.25em] uppercase text-xs mb-3">Dominance</div>
+            <p class="text-charcoal/80 leading-7">From wing wizard to ruthless finisher, he mastered every stage of the game.</p>
+          </div>
+          <div class="glass rounded-3xl p-7">
+            <div class="text-crimson font-semibold tracking-[0.25em] uppercase text-xs mb-3">Legacy</div>
+            <p class="text-charcoal/80 leading-7">Records, trophies, and moments that became football folklore across generations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="career" class="py-28 bg-[#fafafa]">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="mb-10">
+          <div class="section-title text-crimson text-xs font-semibold mb-3">Career Timeline</div>
+          <h2 class="font-display text-4xl md:text-6xl tracking-[0.05em]">A Journey Across Eras</h2>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div class="glass rounded-3xl p-6">
+            <h3 class="font-display text-3xl mb-2">Sporting CP</h3><p class="text-charcoal/70 leading-7">The origin of a phenomenon. Speed, flair, and a fearless first chapter.</p>
+          </div>
+          <div class="glass rounded-3xl p-6">
+            <h3 class="font-display text-3xl mb-2">Manchester United</h3><p class="text-charcoal/70 leading-7">A star became a superstar under the bright lights of Old Trafford.</p>
+          </div>
+          <div class="glass rounded-3xl p-6">
+            <h3 class="font-display text-3xl mb-2">Real Madrid</h3><p class="text-charcoal/70 leading-7">A dynasty of dominance. Goals, records, and historic European nights.</p>
+          </div>
+          <div class="glass rounded-3xl p-6">
+            <h3 class="font-display text-3xl mb-2">Juventus</h3><p class="text-charcoal/70 leading-7">A new arena, same obsession: winning and breaking limits.</p>
+          </div>
+          <div class="glass rounded-3xl p-6">
+            <h3 class="font-display text-3xl mb-2">Manchester United Return</h3><p class="text-charcoal/70 leading-7">A homecoming charged with emotion and unforgettable moments.</p>
+          </div>
+          <div class="glass rounded-3xl p-6">
+            <h3 class="font-display text-3xl mb-2">Al Nassr</h3><p class="text-charcoal/70 leading-7">The story continues — influence, leadership, and relentless excellence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="records" class="py-28 bg-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="mb-10">
+          <div class="section-title text-crimson text-xs font-semibold mb-3">Career Statistics</div>
+          <h2 class="font-display text-4xl md:text-6xl tracking-[0.05em]">Numbers That Define Greatness</h2>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div class="glass rounded-3xl p-7">
+            <div class="text-sm uppercase tracking-[0.3em] text-crimson mb-3">Goals</div>
+            <div class="text-6xl font-display text-charcoal counter" data-target="900">0</div>
+          </div>
+          <div class="glass rounded-3xl p-7">
+            <div class="text-sm uppercase tracking-[0.3em] text-crimson mb-3">Assists</div>
+            <div class="text-6xl font-display text-charcoal counter" data-target="250">0</div>
+          </div>
+          <div class="glass rounded-3xl p-7">
+            <div class="text-sm uppercase tracking-[0.3em] text-crimson mb-3">Appearances</div>
+            <div class="text-6xl font-display text-charcoal counter" data-target="1250">0</div>
+          </div>
+          <div class="glass rounded-3xl p-7">
+            <div class="text-sm uppercase tracking-[0.3em] text-crimson mb-3">Hat-tricks</div>
+            <div class="text-6xl font-display text-charcoal counter" data-target="66">0</div>
+          </div>
+          <div class="glass rounded-3xl p-7">
+            <div class="text-sm uppercase tracking-[0.3em] text-crimson mb-3">UCL Goals</div>
+            <div class="text-6xl font-display text-charcoal counter" data-target="140">0</div>
+          </div>
+          <div class="glass rounded-3xl p-7">
+            <div class="text-sm uppercase tracking-[0.3em] text-crimson mb-3">International Goals</div>
+            <div class="text-6xl font-display text-charcoal counter" data-target="130">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trophies" class="py-28 bg-[#f8f3f3]">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="mb-10">
+          <div class="section-title text-crimson text-xs font-semibold mb-3">Achievements</div>
+          <h2 class="font-display text-4xl md:text-6xl tracking-[0.05em]">Trophy Showcase</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div class="trophy rounded-3xl p-7 shadow-gold">
+            <div class="text-gold text-sm uppercase tracking-[0.3em] mb-2">Ballon d'Or</div>
+            <div class="font-display text-3xl">5x Winner</div>
+          </div>
+          <div class="trophy rounded-3xl p-7 shadow-gold">
+            <div class="text-gold text-sm uppercase tracking-[0.3em] mb-2">UEFA Champions League</div>
+            <div class="font-display text-3xl">5 Titles</div>
+          </div>
+          <div class="trophy rounded-3xl p-7 shadow-gold">
+            <div class="text-gold text-sm uppercase tracking-[0.3em] mb-2">League Titles</div>
+            <div class="font-display text-3xl">Across Europe</div>
+          </div>
+          <div class="trophy rounded-3xl p-7 shadow-gold">
+            <div class="text-gold text-sm uppercase tracking-[0.3em] mb-2">European Championship</div>
+            <div class="font-display text-3xl">Portugal Glory</div>
+          </div>
+          <div class="trophy rounded-3xl p-7 shadow-gold">
+            <div class="text-gold text-sm uppercase tracking-[0.3em] mb-2">Nations League</div>
+            <div class="font-display text-3xl">Historic Win</div>
+          </div>
+          <div class="trophy rounded-3xl p-7 shadow-gold">
+            <div class="text-gold text-sm uppercase tracking-[0.3em] mb-2">Golden Boots</div>
+            <div class="font-display text-3xl">Elite Finisher</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="mb-10">
+          <div class="section-title text-crimson text-xs font-semibold mb-3">Gallery</div>
+          <h2 class="font-display text-4xl md:text-6xl tracking-[0.05em]">Cinematic Frames</h2>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div class="rounded-3xl overflow-hidden relative min-h-80 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1518090835139-e1d2a1c1c6f9?auto=format&fit=crop&w=1200&q=80')">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          </div>
+          <div class="rounded-3xl overflow-hidden relative min-h-80 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80')">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          </div>
+          <div class="rounded-3xl overflow-hidden relative min-h-80 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=1200&q=80')">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-deepred text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-30 noise"></div>
+      <div class="max-w-6xl mx-auto px-5 md:px-8 text-center relative">
+        <div class="section-title text-white/70 text-xs font-semibold mb-6">Quote</div>
+        <div class="font-display text-4xl md:text-7xl leading-[0.95] tracking-[0.05em]">
+          Talent without working hard is nothing.
+        </div>
+        <p class="mt-6 text-white/75 max-w-2xl mx-auto text-lg leading-8">A reminder that greatness is not gifted — it is built, sharpened, and repeated until it becomes history.</p>
+      </div>
+    </section>
+
+    <footer class="py-10 bg-white">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row gap-4 items-center justify-between text-sm text-charcoal/70">
+        <div>© The Legacy of the GOAT</div>
+        <div class="uppercase tracking-[0.3em] text-xs">Cristiano Ronaldo Tribute Experience</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, lerp: 0.09 });
+    function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    const loader = document.getElementById('loader');
+    const loaderBar = document.getElementById('loaderBar');
+    gsap.to(loaderBar, { width: '100%', duration: 1.4, ease: 'power2.out' });
+    gsap.to(loader, { opacity: 0, duration: 0.9, delay: 1.55, ease: 'power2.out', onComplete: () => loader.remove() });
+
+    function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my;
+    window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; document.body.classList.add('hovering'); });
+    window.addEventListener('mouseleave', ()=> document.body.classList.remove('hovering'));
+    gsap.ticker.add(() => {
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      gsap.set(cursor, { x: mx, y: my });
+      gsap.set(ring, { x: rx, y: ry });
+    });
+
+    document.querySelectorAll('button, .glass, .trophy, .magnetic').forEach(el => {
+      el.addEventListener('mouseenter', ()=> document.body.classList.add('hovering'));
+      el.addEventListener('mouseleave', ()=> document.body.classList.remove('hovering'));
+    });
+
+    const counters = document.querySelectorAll('.counter');
+    const animateCounter = (el) => {
+      const target = +el.dataset.target;
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target,
+        duration: 2.2,
+        ease: 'power2.out',
+        onUpdate: () => el.textContent = Math.floor(obj.val).toLocaleString()
+      });
+    };
+    counters.forEach(el => ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => animateCounter(el)
+    }));
+
+    gsap.from('.section-title, h2, .glass, .trophy, .hero-image, .glass-dark', {
+      scrollTrigger: { trigger: 'body', start: 'top top' },
+      opacity: 0, y: 30, duration: 1, stagger: 0.08, ease: 'power3.out'
+    });
+
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('scrollbar').style.width = `${(s / h) * 100}%`;
+      const nav = document.querySelector('header nav');
+      if (s > 80) nav.style.transform = 'scale(0.98)';
+      else nav.style.transform = 'scale(1)';
+      lastScroll = s;
+    }, { passive: true });
+  </script>
+</body>
+</html>
